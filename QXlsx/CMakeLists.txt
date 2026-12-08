@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 3.16)
 
 project(QXlsx
     VERSION 1.5.1
-    LANGUAGES CXX
+    LANGUAGES C CXX
 )
 
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
@@ -18,10 +18,6 @@ if(NOT DEFINED QT_VERSION_MAJOR)
     find_package(QT NAMES Qt6 Qt5 COMPONENTS Core Gui REQUIRED)
 endif()
 find_package(Qt${QT_VERSION_MAJOR} COMPONENTS Core Gui REQUIRED)
-
-if(Qt6Gui_VERSION VERSION_GREATER_EQUAL "6.10.0")
-    find_package(Qt6 REQUIRED COMPONENTS GuiPrivate)
-endif()
 
 set(EXPORT_NAME QXlsxQt${QT_VERSION_MAJOR})
 
@@ -44,6 +40,11 @@ endif()
 
 if(NOT DEFINED QXLSX_SOURCEPATH)
     set(QXLSX_SOURCEPATH ${CMAKE_CURRENT_SOURCE_DIR}/../QXlsx/source/)
+endif()
+
+set(QXLSX_MINIZPATH ${CMAKE_CURRENT_SOURCE_DIR}/../3rdparty/miniz/ CACHE PATH "Path to the miniz sources")
+if(NOT EXISTS ${QXLSX_MINIZPATH}/miniz.h)
+    message(FATAL_ERROR "miniz not found in ${QXLSX_MINIZPATH}. Run: git submodule update --init")
 endif()
 
 # Due historical reasons this value is kept off
@@ -139,9 +140,23 @@ set(QXLSX_PUBLIC_HEADERS
     header/xlsxworksheet.h
 )
 
+add_library(QXlsxMiniz OBJECT
+    ${QXLSX_MINIZPATH}/miniz.c
+    ${QXLSX_MINIZPATH}/miniz_tdef.c
+    ${QXLSX_MINIZPATH}/miniz_tinfl.c
+    ${QXLSX_MINIZPATH}/miniz_zip.c
+)
+target_include_directories(QXlsxMiniz PRIVATE ${QXLSX_MINIZPATH} ${QXLSX_HEADERPATH})
+set_target_properties(QXlsxMiniz PROPERTIES
+    POSITION_INDEPENDENT_CODE ON
+    C_VISIBILITY_PRESET hidden
+)
+
+# Objects rather than a linked target, so the export set doesn't need to carry miniz.
 add_library(QXlsx
     ${SRC_FILES}
     ${QXLSX_PUBLIC_HEADERS}
+    $<TARGET_OBJECTS:QXlsxMiniz>
 )
 
 add_library(QXlsx::QXlsx ALIAS QXlsx)
@@ -182,12 +197,13 @@ endif()
 
 target_link_libraries(${PROJECT_NAME}
    Qt${QT_VERSION_MAJOR}::Core
-   Qt${QT_VERSION_MAJOR}::GuiPrivate
+   Qt${QT_VERSION_MAJOR}::Gui
 )
 
 target_include_directories(QXlsx
 PRIVATE
     ${QXLSX_HEADERPATH}
+    ${QXLSX_MINIZPATH}
 PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/header>
     $<INSTALL_INTERFACE:include/QXlsx>

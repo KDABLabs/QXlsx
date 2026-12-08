@@ -6,11 +6,12 @@
 #include "xlsxglobal.h"
 
 #include <QIODevice>
+#include <QScopedPointer>
 #include <QString>
 
-class QZipWriter;
-
 QT_BEGIN_NAMESPACE_XLSX
+
+struct ZipWriterPrivate;
 
 class ZipWriter
 {
@@ -25,7 +26,9 @@ public:
     void close();
 
 private:
-    QZipWriter *m_writer;
+    Q_DISABLE_COPY(ZipWriter)
+    void init(QIODevice *device);
+    QScopedPointer<ZipWriterPrivate> d;
 };
 
 QT_END_NAMESPACE_XLSX

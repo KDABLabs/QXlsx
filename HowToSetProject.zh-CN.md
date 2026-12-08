@@ -14,7 +14,7 @@
 :one: 从 github 克隆源代码
 
 ```sh
-git clone https://github.com/j2doll/QXlsx.git
+git clone --recurse-submodules https://github.com/j2doll/QXlsx.git
 ```
 
 ![](markdown.data/01.jpg)
@@ -65,6 +65,7 @@ git clone https://github.com/j2doll/QXlsx.git
 
 ```cmd
 xcopy c:\workspace\github\QXlsx\QXlsx c:\workspace\HelloQXlsx /s /e
+xcopy c:\workspace\github\QXlsx\3rdparty\miniz c:\workspace\HelloQXlsx\miniz /s /e /i
 
 > 将 QXlsx 源码复制到你的 Qt 项目中（请根据你本机路径修改）
 ```
@@ -86,6 +87,7 @@ xcopy c:\workspace\github\QXlsx\QXlsx c:\workspace\HelloQXlsx /s /e
 QXLSX_PARENTPATH=./         # current QXlsx path is . (. means curret directory)
 QXLSX_HEADERPATH=./header/  # current QXlsx header path is ./header/
 QXLSX_SOURCEPATH=./source/  # current QXlsx source path is ./source/
+QXLSX_MINIZPATH=./miniz/    # current miniz path is ./miniz/
 include(./QXlsx.pri)
 ```
 

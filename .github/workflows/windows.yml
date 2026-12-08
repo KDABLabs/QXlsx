@@ -41,6 +41,8 @@ jobs:
 
     - name: Checkout
       uses: actions/checkout@v6
+      with:
+        submodules: true
 
     - name: Run Visual Studio
       shell: cmd
