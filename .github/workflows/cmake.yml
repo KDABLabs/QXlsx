@@ -1,6 +1,8 @@
 name: CMake
 
 on:
+  workflow_dispatch:
+
   push:
     paths-ignore:
       - 'Example.md'
@@ -15,6 +17,7 @@ on:
       - 'LICENSE'
     branches:
       - master
+      - 'kdab_integration_*'
 
   pull_request:
     paths-ignore:
@@ -52,8 +55,6 @@ jobs:
           - shared
 
         config:
-          - qt_version: "5.12"
-            macos_architectures: "x86_64"
           - qt_version: "6.9.3"
             macos_architectures: "x86_64;arm64"
 
