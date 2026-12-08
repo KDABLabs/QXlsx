@@ -25,6 +25,7 @@ init:
   - cd /D "%APPVEYOR_BUILD_FOLDER%"
 
 before_build:
+  - git submodule update --init
 
 build_script:
 

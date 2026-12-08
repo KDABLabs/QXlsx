@@ -3,7 +3,7 @@
 ########################################
 
 QT += core
-QT += gui-private
+QT += gui
 
 # Define your C++ version.
 # Safe method using built-in variables without brackets
@@ -55,14 +55,23 @@ isEmpty(QXLSX_SOURCEPATH) {
     message( $${QXLSX_SOURCEPATH} )
 }
 
+isEmpty(QXLSX_MINIZPATH) {
+    QXLSX_MINIZPATH = $$PWD/../3rdparty/miniz/
+}
+!exists($${QXLSX_MINIZPATH}miniz.h) {
+    error( "miniz not found in $${QXLSX_MINIZPATH}. Run: git submodule update --init" )
+}
+
 INCLUDEPATH += $$PWD
 INCLUDEPATH += $${QXLSX_PARENTPATH}
 INCLUDEPATH += $${QXLSX_HEADERPATH}
+INCLUDEPATH += $${QXLSX_MINIZPATH}
 
 ########################################
 # source code 
 
 HEADERS += \
+$${QXLSX_HEADERPATH}miniz_export.h \
 $${QXLSX_HEADERPATH}xlsxabstractooxmlfile.h \
 $${QXLSX_HEADERPATH}xlsxabstractooxmlfile_p.h \
 $${QXLSX_HEADERPATH}xlsxabstractsheet.h \
@@ -146,7 +155,11 @@ $${QXLSX_SOURCEPATH}xlsxworkbook.cpp \
 $${QXLSX_SOURCEPATH}xlsxworksheet.cpp \
 $${QXLSX_SOURCEPATH}xlsxzipreader.cpp \
 $${QXLSX_SOURCEPATH}xlsxzipwriter.cpp \
-$${QXLSX_SOURCEPATH}xlsxreadsax.cpp
+$${QXLSX_SOURCEPATH}xlsxreadsax.cpp \
+$${QXLSX_MINIZPATH}miniz.c \
+$${QXLSX_MINIZPATH}miniz_tdef.c \
+$${QXLSX_MINIZPATH}miniz_tinfl.c \
+$${QXLSX_MINIZPATH}miniz_zip.c
 
 ########################################
 # custom setting for compiler & system

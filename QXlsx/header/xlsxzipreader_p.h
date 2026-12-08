@@ -10,9 +10,9 @@
 #include <QStringList>
 #include <QVector>
 
-class QZipReader;
-
 QT_BEGIN_NAMESPACE_XLSX
+
+struct ZipReaderPrivate;
 
 class ZipReader
 {
@@ -26,8 +26,8 @@ public:
 
 private:
     Q_DISABLE_COPY(ZipReader)
-    void init();
-    QScopedPointer<QZipReader> m_reader;
+    void init(QIODevice *device);
+    QScopedPointer<ZipReaderPrivate> d;
     QStringList m_filePaths;
 };
 

@@ -68,6 +68,8 @@ jobs:
 
       - name: Checkout sources
         uses: actions/checkout@v6
+        with:
+          submodules: true
 
       - name: Install ninja-build tool (must be after Qt due PATH changes)
         uses: turtlesec-no/get-ninja@main

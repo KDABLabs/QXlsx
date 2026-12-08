@@ -4,7 +4,7 @@
 cmake_minimum_required(VERSION 3.14)
 
 # TODO: Set project name 
-project(Pump LANGUAGES CXX)
+project(Pump LANGUAGES C CXX)
 
 # TODO: Set Your C++ version
 set(CMAKE_CXX_STANDARD 11) # C++ 11
@@ -40,12 +40,15 @@ message(${QXLSX_PARENTPATH})
 message(${QXLSX_HEADERPATH})
 message(${QXLSX_SOURCEPATH})
 
-include_directories(${QXLSX_HEADERPATH})
+set(QXLSX_MINIZPATH ${CMAKE_CURRENT_SOURCE_DIR}/../3rdparty/miniz/)
+
+include_directories(${QXLSX_HEADERPATH} ${QXLSX_MINIZPATH})
 
 file(GLOB QXLSX_CPP "${QXLSX_SOURCEPATH}/*.cpp")
 file(GLOB QXLSX_H "${QXLSX_HEADERPATH}/*.h")
+file(GLOB QXLSX_MINIZ "${QXLSX_MINIZPATH}/miniz*.c")
 
-set(SRC_FILES ${QXLSX_CPP})
+set(SRC_FILES ${QXLSX_CPP} ${QXLSX_MINIZ})
 list(APPEND SRC_FILES ${QXLSX_H})
  
 # bolier-plate code (1) }}
@@ -76,7 +79,7 @@ target_include_directories(${PROJECT_NAME} PRIVATE
  
 target_link_libraries(${PROJECT_NAME} 
  Qt${QT_VERSION_MAJOR}::Core
- Qt${QT_VERSION_MAJOR}::GuiPrivate
+ Qt${QT_VERSION_MAJOR}::Gui
  )
  
  set(CMAKE_WIN32_EXECUTABLE OFF)
